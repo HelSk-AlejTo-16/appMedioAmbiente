@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Sistema de Gestión Ambiental{% endblock %}
+
+{% block content %}
+<h1 class="section-title">Sistema de Gestión Ambiental</h1>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <img src="{{ url_for('static', filename='images/sistema.jpeg') }}" 
+             class="img-fluid rounded shadow mb-4" 
+             alt="Sistema de Gestión Ambiental">
+        
+        <p class="lead">
+            Un Sistema de Gestión Ambiental (SGA) es un conjunto de políticas,
+            procedimientos y prácticas que permiten a organizaciones reducir
+            su impacto ambiental y cumplir con normativas ecológicas.
+        </p>
+        
+        <div class="alert alert-success d-flex align-items-center" role="alert">
+            <i class="bi bi-info-circle-fill me-3" style="font-size: 1.5rem;"></i>
+            <div>
+                <strong>¿Sabías que?</strong> Las empresas con SGA reducen hasta un 30% sus costos operativos.
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card border-success">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-check2-circle me-2"></i>Beneficios clave</h5>
+            </div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">
+                    <i class="bi bi-arrow-right-circle text-success me-2"></i>
+                    Reducción de residuos
+                </li>
+                <li class="list-group-item">
+                    <i class="bi bi-arrow-right-circle text-success me-2"></i>
+                    Ahorro energético
+                </li>
+                <li class="list-group-item">
+                    <i class="bi bi-arrow-right-circle text-success me-2"></i>
+                    Cumplimiento legal
+                </li>
+                <li class="list-group-item">
+                    <i class="bi bi-arrow-right-circle text-success me-2"></i>
+                    Mejora de imagen
+                </li>
+                <li class="list-group-item">
+                    <i class="bi bi-arrow-right-circle text-success me-2"></i>
+                    Certificaciones ISO 14001
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

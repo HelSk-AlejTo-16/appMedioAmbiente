@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Conciencia Ambiental{% endblock %}
+
+{% block content %}
+<div class="row align-items-center g-4">
+    <div class="col-lg-6">
+        <h1 class="section-title display-5">
+            ¿Por qué es importante cuidar el medio ambiente?
+        </h1>
+        <p class="lead text-muted mb-4">
+            El medio ambiente es la base de la vida. Protegerlo garantiza bienestar,
+            salud y recursos para las futuras generaciones.
+        </p>
+        <div class="d-flex gap-3 flex-wrap">
+            <a href="/sistema-ambiental" class="btn btn-success btn-lg">
+                <i class="bi bi-gear me-2"></i>Conocer más
+            </a>
+            <a href="/tres-r" class="btn btn-outline-success btn-lg">
+                <i class="bi bi-recycle me-2"></i>Las 3 R
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <img src="{{ url_for('static', filename='images/ambiente.png') }}" 
+             class="img-fluid rounded shadow-lg" 
+             alt="Medio ambiente saludable">
+    </div>
+</div>
+
+<!-- Sección de beneficios -->
+<div class="row mt-5 g-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm card-hover h-100">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-lungs text-success" style="font-size: 3rem;"></i>
+                </div>
+                <h5 class="card-title">Aire Limpio</h5>
+                <p class="card-text text-muted">Reducir la contaminación mejora la calidad del aire que respiramos.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm card-hover h-100">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-droplet text-primary" style="font-size: 3rem;"></i>
+                </div>
+                <h5 class="card-title">Agua Pura</h5>
+                <p class="card-text text-muted">Proteger nuestros recursos hídricos garantiza agua limpia para todos.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm card-hover h-100">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-flower1 text-danger" style="font-size: 3rem;"></i>
+                </div>
+                <h5 class="card-title">Biodiversidad</h5>
+                <p class="card-text text-muted">Preservar ecosistemas protege miles de especies en peligro.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

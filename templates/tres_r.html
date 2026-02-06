@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Las 3 R del Cuidado Ambiental{% endblock %}
+
+{% block content %}
+<h1 class="section-title">Las 3 R del cuidado ambiental</h1>
+
+<p class="lead text-center mb-5">
+    Tres acciones simples que pueden cambiar el mundo
+</p>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm card-hover h-100">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-dash-circle text-danger" style="font-size: 4rem;"></i>
+                </div>
+                <h3 class="card-title text-danger">Reducir</h3>
+                <p class="card-text">Consumir solo lo necesario, evitando el desperdicio y la sobreproducción.</p>
+                
+                <ul class="list-unstyled text-start mt-3">
+                    <li class="mb-2">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Compra productos a granel
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Evita plásticos de un solo uso
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Planifica tus compras
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm card-hover h-100">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-arrow-repeat text-warning" style="font-size: 4rem;"></i>
+                </div>
+                <h3 class="card-title text-warning">Reutilizar</h3>
+                <p class="card-text">Dar una segunda vida a los objetos antes de desecharlos.</p>
+                
+                <ul class="list-unstyled text-start mt-3">
+                    <li class="mb-2">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Repara en vez de comprar nuevo
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Dona lo que no uses
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Usa bolsas reutilizables
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm card-hover h-100">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-recycle text-success" style="font-size: 4rem;"></i>
+                </div>
+                <h3 class="card-title text-success">Reciclar</h3>
+                <p class="card-text">Transformar residuos en nuevos productos útiles.</p>
+                
+                <ul class="list-unstyled text-start mt-3">
+                    <li class="mb-2">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Separa correctamente
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Limpia los envases
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Conoce tu punto de reciclaje
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Imagen ilustrativa -->
+<div class="text-center">
+    <img src="{{ url_for('static', filename='images/3rr.jpeg') }}" 
+         class="img-fluid rounded shadow" 
+         style="max-height: 400px; width: auto;"
+         alt="Proceso de reciclaje">
+</div>
+
+<!-- Estadística de impacto -->
+<div class="alert alert-info mt-5 text-center" role="alert">
+    <i class="bi bi-graph-up-arrow me-2"></i>
+    <strong>Dato importante:</strong> Reciclar una tonelada de papel salva 17 árboles
+</div>
+{% endblock %}

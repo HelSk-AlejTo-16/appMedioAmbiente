@@ -1,0 +1,370 @@
+{% extends "base.html" %}
+
+{% block title %}Estadísticas Ambientales{% endblock %}
+
+{% block extra_css %}
+<style>
+    .chart-container {
+        position: relative;
+        margin: auto;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .stat-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    
+    .stat-number {
+        font-size: 3rem;
+        font-weight: bold;
+        margin: 10px 0;
+    }
+    
+    .stat-label {
+        font-size: 1.1rem;
+        opacity: 0.9;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<h1 class="section-title">Estadísticas del Medio Ambiente</h1>
+
+<!-- Tarjetas de estadísticas destacadas -->
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="stat-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <div class="stat-number">+1.1°C</div>
+            <div class="stat-label">Aumento de temperatura global</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+            <div class="stat-number">35%</div>
+            <div class="stat-label">Reciclaje en España</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+            <div class="stat-number">464kg</div>
+            <div class="stat-label">Residuos por habitante/año</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+            <div class="stat-number">17</div>
+            <div class="stat-label">Árboles salvados por tonelada reciclada</div>
+        </div>
+    </div>
+</div>
+
+<!-- Gráfica 1: Proyección Temperatura -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="chart-container">
+            <h4 class="text-center mb-4">
+                <i class="bi bi-thermometer-half text-danger me-2"></i>
+                Proyección de Temperatura Global (1850-2100)
+            </h4>
+            <canvas id="temperaturaChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Gráfica 2: Materiales Reciclables -->
+<div class="row mb-5">
+    <div class="col-md-6">
+        <div class="chart-container">
+            <h4 class="text-center mb-4">
+                <i class="bi bi-recycle text-success me-2"></i>
+                Materiales Reciclables
+            </h4>
+            <canvas id="reciclableChart"></canvas>
+        </div>
+    </div>
+    
+    <!-- Gráfica 3: Ahorro de Energía -->
+    <div class="col-md-6">
+        <div class="chart-container">
+            <h4 class="text-center mb-4">
+                <i class="bi bi-lightning-charge text-warning me-2"></i>
+                Ahorro de Energía al Reciclar
+            </h4>
+            <canvas id="energiaChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Gráfica 4: Impacto del Reciclaje de Papel -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="chart-container">
+            <h4 class="text-center mb-4">
+                <i class="bi bi-droplet text-primary me-2"></i>
+                Comparación: Papel Virgen vs Reciclado
+            </h4>
+            <canvas id="papelChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Gráfica 5: Consecuencias sin Acción -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="chart-container">
+            <h4 class="text-center mb-4">
+                <i class="bi bi-exclamation-triangle text-danger me-2"></i>
+                Consecuencias sin Acción Climática (2050)
+            </h4>
+            <canvas id="consecuenciasChart"></canvas>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<!-- Chart.js desde CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<script>
+// Configuración de colores
+const colors = {
+    primary: '#198754',
+    danger: '#dc3545',
+    warning: '#ffc107',
+    info: '#0dcaf0',
+    purple: '#6f42c1'
+};
+
+// GRÁFICA 1: Proyección de Temperatura
+const tempCtx = document.getElementById('temperaturaChart').getContext('2d');
+new Chart(tempCtx, {
+    type: 'line',
+    data: {
+        labels: ['1850', '1900', '1950', '2000', '2025', '2050', '2075', '2100'],
+        datasets: [{
+            label: 'Temperatura (°C)',
+            data: [0, 0.1, 0.2, 0.6, 1.1, 1.8, 2.8, 4.0],
+            borderColor: colors.danger,
+            backgroundColor: 'rgba(220, 53, 69, 0.1)',
+            tension: 0.4,
+            fill: true,
+            pointRadius: 5,
+            pointHoverRadius: 8
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: true,
+                position: 'top'
+            },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        return 'Aumento: +' + context.parsed.y + '°C';
+                    }
+                }
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Aumento de Temperatura (°C)'
+                }
+            }
+        }
+    }
+});
+
+// GRÁFICA 2: Materiales Reciclables (Donut)
+const reciclaCtx = document.getElementById('reciclableChart').getContext('2d');
+new Chart(reciclaCtx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Papel/Cartón', 'Plástico', 'Vidrio', 'Metal', 'Orgánico'],
+        datasets: [{
+            data: [30, 25, 20, 15, 10],
+            backgroundColor: [
+                '#198754',
+                '#0dcaf0',
+                '#ffc107',
+                '#6c757d',
+                '#8b4513'
+            ],
+            borderWidth: 2,
+            borderColor: '#fff'
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        return context.label + ': ' + context.parsed + '%';
+                    }
+                }
+            }
+        }
+    }
+});
+
+// GRÁFICA 3: Ahorro de Energía (Barras horizontales)
+const energiaCtx = document.getElementById('energiaChart').getContext('2d');
+new Chart(energiaCtx, {
+    type: 'bar',
+    data: {
+        labels: ['Aluminio', 'Papel', 'Plástico', 'Vidrio'],
+        datasets: [{
+            label: 'Ahorro de Energía (%)',
+            data: [95, 65, 70, 30],
+            backgroundColor: [
+                'rgba(255, 193, 7, 0.8)',
+                'rgba(25, 135, 84, 0.8)',
+                'rgba(13, 202, 240, 0.8)',
+                'rgba(111, 66, 193, 0.8)'
+            ],
+            borderColor: [
+                'rgb(255, 193, 7)',
+                'rgb(25, 135, 84)',
+                'rgb(13, 202, 240)',
+                'rgb(111, 66, 193)'
+            ],
+            borderWidth: 2
+        }]
+    },
+    options: {
+        indexAxis: 'y',
+        responsive: true,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            x: {
+                beginAtZero: true,
+                max: 100,
+                title: {
+                    display: true,
+                    text: 'Porcentaje de Ahorro (%)'
+                }
+            }
+        }
+    }
+});
+
+// GRÁFICA 4: Comparación Papel (Barras agrupadas)
+const papelCtx = document.getElementById('papelChart').getContext('2d');
+new Chart(papelCtx, {
+    type: 'bar',
+    data: {
+        labels: ['Madera (kg)', 'Agua (litros)', 'Energía (kWh)'],
+        datasets: [
+            {
+                label: 'Papel Virgen',
+                data: [2400, 200000, 7000],
+                backgroundColor: 'rgba(220, 53, 69, 0.7)',
+                borderColor: 'rgb(220, 53, 69)',
+                borderWidth: 2
+            },
+            {
+                label: 'Papel Reciclado',
+                data: [0, 2000, 2500],
+                backgroundColor: 'rgba(25, 135, 84, 0.7)',
+                borderColor: 'rgb(25, 135, 84)',
+                borderWidth: 2
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'top'
+            },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        let label = context.dataset.label || '';
+                        if (context.parsed.y !== null) {
+                            label += ': ' + context.parsed.y.toLocaleString();
+                        }
+                        return label;
+                    }
+                }
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Cantidad (por 1 tonelada de papel)'
+                }
+            }
+        }
+    }
+});
+
+// GRÁFICA 5: Consecuencias 2050 (Radar)
+const consecCtx = document.getElementById('consecuenciasChart').getContext('2d');
+new Chart(consecCtx, {
+    type: 'radar',
+    data: {
+        labels: [
+            'Temperatura',
+            'Nivel del Mar',
+            'Incendios',
+            'Sequías',
+            'Pérdida Biodiversidad',
+            'Eventos Extremos'
+        ],
+        datasets: [{
+            label: 'Impacto sin Acción (escala 0-10)',
+            data: [8, 7, 9, 8, 9, 8],
+            backgroundColor: 'rgba(220, 53, 69, 0.2)',
+            borderColor: 'rgb(220, 53, 69)',
+            pointBackgroundColor: 'rgb(220, 53, 69)',
+            pointBorderColor: '#fff',
+            pointHoverBackgroundColor: '#fff',
+            pointHoverBorderColor: 'rgb(220, 53, 69)',
+            borderWidth: 3
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            r: {
+                beginAtZero: true,
+                max: 10,
+                ticks: {
+                    stepSize: 2
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                position: 'top'
+            }
+        }
+    }
+});
+</script>
+{% endblock %}
